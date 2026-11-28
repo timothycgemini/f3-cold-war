@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>潛伏者：冷戰危機 1945-1962</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #d1d1d1;
+            font-family: 'Courier New', Courier, monospace, 'Microsoft JhengHei';
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        #game-container {
+            background-color: #161616;
+            border: 2px solid #ff3b30;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 750px;
+            padding: 30px;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+        h1, h2 {
+            color: #ff3b30;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+        }
+        .screen { display: none; }
+        .active { display: block; }
+        
+        .file-box {
+            background: #222;
+            border: 1px dashed #555;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .profile-card {
+            background: #2a2a2a;
+            padding: 10px;
+            border-left: 3px solid #ffcc00;
+            border-radius: 2px;
+        }
+        
+        #status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+            background: #262626;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            color: #00ff00;
+            border: 1px solid #444;
+            font-size: 16px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            font-family: inherit;
+        }
+        button {
+            background-color: #ff3b30;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            width: 100%;
+        }
+        button:hover { background-color: #d12f26; }
+        
+        #options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .option-btn {
+            background-color: #2a2a2a;
+            color: #d1d1d1;
+            border: 1px solid #444;
+            padding: 12px 15px;
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .option-btn:hover {
+            background-color: #3a3a3a;
+            border-color: #ffcc00;
+            color: #fff;
+        }
+        .highlight { color: #ffcc00; font-weight: bold; }
+        .danger { color: #ff3b30; font-weight: bold; }
+        
+        #audio-panel {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        #audio-toggle {
+            background: #333;
+            color: #ccc;
+            padding: 6px 12px;
+            width: auto;
+            font-size: 12px;
+            display: inline-block;
+        }
+        
+        /* 模擬打字機或情報室畫面嘅雷達圖案 */
+        .radar-screen {
+            height: 4px;
+            background: linear-gradient(90deg, #ff3b30 0%, #161616 100%);
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="audio-panel">
+        <button id="audio-toggle" onclick="toggleAudio()">🔊 開啟地下室懸疑音效</button>
+    </div>
+    <div class="radar-screen"></div>
+
+    <div id="screen-start" class="screen active">
+        <h1>TOP SECRET // 冷戰情報室</h1>
+        <p>歡迎來到冷戰互動模擬系統。在進入審訊現場前，請登記你的特工檔案。</p>
+        
+        <label for="codename-input" class="highlight">請輸入你的間諜代號 (Codename):</label>
+        <input type="text" id="codename-input" placeholder="例如: 蜂鳥 (Hummingbird)..." value="蜂鳥">
+        
+        <div class="file-box">
+            <span class="danger">【核心任務簡報】</span><br>
+            時間是1962年10月，古巴導彈危機前夕。你是潛伏在哈瓦那KGB安全屋的雙面間諜。你的上司突然懷疑有內鬼，正準備對你進行嚴厲拷問。你必須以極高水平的歷史知識，應對橫跨二戰末期到古巴危機的 <span class="highlight">16道歷史審訊</span>，重新取得信任並完成最終任務！
+        </div>
+
+        <button onclick="goToBriefing()">解鎖人物檔案 & 啟動任務</button>
+    </div>
+
+    <div id="screen-briefing" class="screen">
+        <h2>📁 關鍵人物關係檔案</h2>
+        <p>在步入拷問室前，請熟記以下會出現在對話中的歷史關鍵人物：</p>
+        
+        <div class="profile-grid">
+            <div class="profile-card">
+                <span class="danger">伊萬諾夫將軍 (KGB)</span><br>
+                <small>你的直屬上司。鐵血冷酷，熟知二戰以來蘇聯的所有軍事部署，絕不容忍任何親西方的言論。</small>
+            </div>
+            <div class="profile-card">
+                <span class="highlight">赫魯曉夫 (蘇聯總理)</span><br>
+                <small>當前蘇聯最高領導人。雖然提倡與西方「和平共處」，但為求戰略平衡，秘密決定在古巴部署核導彈。</small>
+            </div>
+            <div class="profile-card">
+                <span class="highlight">甘迺迪 (美國總統)</span><br>
+                <small>美國年輕的總統。在豬灣事件中面子掃地，正動用U-2偵察機死死監控古巴的一舉一動。</small>
+            </div>
+            <div class="profile-card">
+                <span class="highlight">卡斯特羅 (古巴領袖)</span><br>
+                <small>古巴革命成功後建立共產政權。因面臨美國入侵威脅，決定全面倒向蘇聯尋求核保護。</small>
+            </div>
+        </div>
+        
+        <br>
+        <div class="file-box" style="text-align: center; border-color: #ff3b30;">
+            <span class="danger">⚠️ 警告</span><br>
+            將軍的盤問將會<span class="highlight">隨歷史時間線推進，且難度會逐漸提升</span>。前期的題目屬於基礎冷戰常識，後期將涉及地緣軍事深度博弈。答錯將扣減信任值！
+        </div>
+        
+        <button onclick="startInterrogation()">推門進入審訊室 (開始遊戲)</button>
+    </div>
+
+    <div id="screen-game" class="screen">
+        <div id="status-bar">
+            <span id="progress-bar">進度: 1 / 16</span>
+            <span>代號: <span id="player-name" class="highlight"></span></span>
+            <span>將軍信任度: <span id="trust-val">❤️❤️❤️❤️❤️</span></span>
+        </div>
+
+        <div id="visual-cue" class="file-box" style="background: #0b0b0b; text-align: center; color: #888; font-style: italic; border: 1px solid #333;">
+            [視覺提示：昏暗的地下安全屋]
+        </div>
+
+        <div id="story-text">將軍正在盯著你...</div>
+
+        <div id="options-container"></div>
+        <button id="next-btn" style="display: none;" onclick="nextStage()">進入下一輪盤問</button>
+        <button id="restart-btn" style="display: none;" onclick="startGame()">重新初始化任務</button>
+    </div>
+</div>
+
+<script>
+    let currentStage = 0;
+    let trust = 5;
+    let codename = "蜂鳥";
+    
+    // Web Audio API 內置音效變數
+    let audioCtx = null;
+    let oscillator = null;
+    let gainNode = null;
+    let audioPlaying = false;
+
+    // 用程式碼即時合成懸疑背景音樂 (Low Creepy Drone)
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // 建立低頻振盪器
+            oscillator = audioCtx.createOscillator();
+            oscillator.type = 'triangle'; 
+            oscillator.frequency.setValueAtTime(58, audioCtx.currentTime); // 超低音 D 鍵，構建壓迫感
+            
+            // 建立低通濾波器令聲音更沉悶暗啞
+            let filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(120, audioCtx.currentTime);
+            
+            // 音量控制
+            gainNode = audioCtx.createGain();
+            gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime); 
+            
+            oscillator.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscillator.start();
+        }
+    }
+
+    function toggleAudio() {
+        try {
+            const btn = document.getElementById("audio-toggle");
+            if (!audioPlaying) {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                btn.innerText = "⏸️ 暫停地下室音效";
+                audioPlaying = true;
+            } else {
+                if (audioCtx && audioCtx.state === 'running') {
+                    audioCtx.suspend();
+                }
+                btn.innerText = "🔊 開啟地下室懸疑音效";
+                audioPlaying = false;
+            }
+        } catch (e) {
+            console.log("Audio error: ", e);
+        }
+    }
+
+    function goToBriefing() {
+        // 1. 先處理畫面切換，確保絕對不卡頓
+        const input = document.getElementById("codename-input").value.trim();
+        if(input !== "") codename = input;
+        
+        document.getElementById("screen-start").classList.remove("active");
+        document.getElementById("screen-briefing").classList.add("active");
+        
+        // 2. 嘗試啟動內置音樂
+        if(!audioPlaying) {
+            toggleAudio();
+        }
+    }
+
+    function startInterrogation() {
+        document.getElementById("screen-briefing").classList.remove("active");
+        document.getElementById("screen-game").classList.add("active");
+        document.getElementById("player-name").innerText = codename;
+        
+        // 動態將名字塞入第一題
+        questions[0].narrative = `【第一關・序幕：將軍點燃雪茄，吐出一口濃煙】\n「安東諾夫，不，我應該叫你代號『${codename}』。我哋由1945年二戰末期開始算賬。當年2月，我哋偉大嘅史達林同志同美英首腦喺邊個會議劃分左歐洲勢力範圍？你作為情報官，呢個最基本的常識唔好同我記錯！」`;
+        
+        startGame();
+    }
+
+    // 16道MC題：由淺入深，嚴格按時間線與難度排序
+    const questions = [
+        {
+            narrative: "", // 動態生成
+            options: { A: "A. 巴黎和會", B: "B. 雅爾達會議 (Yalta)", C: "C. 開羅會議", D: "D. 凡爾賽會議" },
+            correct: "B",
+            explain: "正確答案是 B。1945年2月的雅爾達會議奠定了東西方陣營割據歐洲的冷戰基本盤。"
+        },
+        {
+            narrative: "「二戰結束後德國戰敗，按照約定，我哋蘇聯同美、英、法四國，對德國同埋首都柏林實施左點樣嘅統治架構？！」",
+            options: { A: "A. 分成南北兩半獨立治理", B: "B. 共同實施分區佔領", C: "C. 由聯合國直接全面託管", D: "D. 全數割讓給波蘭" },
+            correct: "B",
+            explain: "正確答案是 B。四國分區佔領德國和柏林，這也為後來的西德與東德分裂埋下伏線。"
+        },
+        {
+            narrative: "「1946年，英國前首相邱吉爾發表左個震驚世界嘅演講，佢形容有一幅橫貫歐洲大陸嘅咩嘢已經降下，將歐洲分開左？！」",
+            options: { A: "A. 鐵幕 (Iron Curtain)", B: "B. 竹幕 (Bamboo Curtain)", C: "C. 核陰霾", D: "D. 自由之牆" },
+            correct: "A",
+            explain: "正確答案是 A。邱吉爾的「鐵幕演講」正式拉開了冷戰兩大陣營意識形態對立的序幕。"
+        },
+        {
+            narrative: "「1947年，美國總統杜魯門發表宣言，聲稱要全力『遏制』共產主義擴張。呢個開啟冷戰外交方針嘅綱領叫咩名？！」",
+            options: { A: "A. 馬歇爾計劃", B: "B. 門羅主義", C: "C. 杜魯門主義 (Truman Doctrine)", D: "D. 睦鄰政策" },
+            correct: "C",
+            explain: "正確答案是 C。杜魯門主義確立了美國在冷戰中的「遏制政策（Containment）」。"
+        },
+        {
+            narrative: "【第二關・對立加劇：將軍翻開你的履歷檔案】\n「1947年，美國為左復興西歐經濟，防止貧困引發共產革命，推行左一個高達百億美元嘅經濟援助計劃。呢個叫咩名？！」",
+            options: { A: "A. 羅斯福新政", B: "B. 馬歇爾計劃 (Marshall Plan)", C: "C. 莫洛托夫計劃", D: "D. 開放門戶政策" },
+            correct: "B",
+            explain: "正確答案是 B。馬歇爾計劃穩定了西歐資本主義陣營，同時在經濟上切斷了東西歐的聯繫。"
+        },
+        {
+            narrative: "「1948年，我哋蘇聯封鎖左
