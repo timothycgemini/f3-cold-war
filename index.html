@@ -1,339 +1,1163 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-HK">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>潛伏者：冷戰危機 1945-1962</title>
+    <title>古巴危機前夕：CIA絕密電報 (九龍塘學校中三史地專用)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
+    
     <style>
         body {
-            background-color: #0d0d0d;
-            color: #d1d1d1;
-            font-family: 'Courier New', Courier, monospace, 'Microsoft JhengHei';
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        #game-container {
-            background-color: #161616;
-            border: 2px solid #ff3b30;
-            border-radius: 8px;
-            width: 100%;
-            max-width: 750px;
-            padding: 30px;
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.2);
-            box-sizing: border-box;
-        }
-        h1, h2 {
-            color: #ff3b30;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 0;
-        }
-        .screen { display: none; }
-        .active { display: block; }
-        
-        .file-box {
-            background: #222;
-            border: 1px dashed #555;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 4px;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        .profile-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 10px;
-        }
-        .profile-card {
-            background: #2a2a2a;
-            padding: 10px;
-            border-left: 3px solid #ffcc00;
-            border-radius: 2px;
+            background-color: #080d09;
+            color: #39ff14;
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            font-size: 1.1rem; /* 放大基礎字體 */
         }
         
-        #status-bar {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            font-size: 14px;
-            background: #262626;
-            padding: 10px;
-            border-radius: 4px;
-        }
+        /* 全局文字放大調整，方便初中學生閱讀 */
+        .text-xs { font-size: 0.95rem !important; line-height: 1.45 !important; }
+        .text-[10px] { font-size: 0.85rem !important; }
+        .text-[11px] { font-size: 0.9rem !important; }
+        .text-sm { font-size: 1.1rem !important; line-height: 1.5 !important; }
+        .text-base { font-size: 1.25rem !important; line-height: 1.5 !important; }
+        .text-lg { font-size: 1.4rem !important; }
+        .text-xl { font-size: 1.6rem !important; }
+        .text-2xl { font-size: 1.85rem !important; }
+        .text-3xl { font-size: 2.2rem !important; }
         
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            background: #000;
-            color: #00ff00;
-            border: 1px solid #444;
-            font-size: 16px;
-            box-sizing: border-box;
-            margin-bottom: 20px;
-            font-family: inherit;
+        .typewriter-text {
+            font-family: 'Special Elite', cursive;
         }
-        button {
-            background-color: #ff3b30;
-            color: white;
-            border: none;
-            padding: 12px;
-            font-size: 16px;
-            cursor: pointer;
-            border-radius: 4px;
-            font-weight: bold;
-            width: 100%;
+
+        /* CRT 螢幕特效 */
+        .crt::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            aspect-ratio: auto;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+            z-index: 999;
         }
-        button:hover { background-color: #d12f26; }
-        
-        #options-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 20px;
+
+        .crt {
+            animation: textShadow 1.6s infinite;
         }
-        .option-btn {
-            background-color: #2a2a2a;
-            color: #d1d1d1;
-            border: 1px solid #444;
-            padding: 12px 15px;
-            font-size: 15px;
-            text-align: left;
-            cursor: pointer;
-            border-radius: 4px;
-            width: 100%;
-            box-sizing: border-box;
+
+        /* 自定義滾動條 */
+        ::-webkit-scrollbar {
+            width: 6px;
         }
-        .option-btn:hover {
-            background-color: #3a3a3a;
-            border-color: #ffcc00;
-            color: #fff;
+        ::-webkit-scrollbar-track {
+            background: #070d08;
         }
-        .highlight { color: #ffcc00; font-weight: bold; }
-        .danger { color: #ff3b30; font-weight: bold; }
-        
-        #audio-panel {
-            text-align: right;
-            margin-bottom: 10px;
+        ::-webkit-scrollbar-thumb {
+            background: #173b1e;
+            border-radius: 3px;
         }
-        #audio-toggle {
-            background: #333;
-            color: #ccc;
-            padding: 6px 12px;
-            width: auto;
-            font-size: 12px;
-            display: inline-block;
+        ::-webkit-scrollbar-thumb:hover {
+            background: #39ff14;
         }
-        
-        /* 模擬打字機或情報室畫面嘅雷達圖案 */
-        .radar-screen {
-            height: 4px;
-            background: linear-gradient(90deg, #ff3b30 0%, #161616 100%);
-            margin-bottom: 15px;
-            animation: pulse 2s infinite;
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
         }
-        @keyframes pulse {
-            0% { opacity: 0.3; }
-            50% { opacity: 1; }
-            100% { opacity: 0.3; }
+
+        .scanline-bar {
+            background: linear-gradient(to bottom, rgba(57, 255, 20, 0), rgba(57, 255, 20, 0.12) 50%, rgba(57, 255, 20, 0) 100%);
+            animation: scanline 8s linear infinite;
         }
     </style>
 </head>
-<body>
+<body class="crt relative min-h-screen flex flex-col justify-between">
+    <!-- 掃描線特效背景 -->
+    <div class="scanline-bar fixed inset-0 pointer-events-none z-50"></div>
 
-<div id="game-container">
-    <div id="audio-panel">
-        <button id="audio-toggle" onclick="toggleAudio()">🔊 開啟地下室懸疑音效</button>
-    </div>
-    <div class="radar-screen"></div>
-
-    <div id="screen-start" class="screen active">
-        <h1>TOP SECRET // 冷戰情報室</h1>
-        <p>歡迎來到冷戰互動模擬系統。在進入審訊現場前，請登記你的特工檔案。</p>
-        
-        <label for="codename-input" class="highlight">請輸入你的間諜代號 (Codename):</label>
-        <input type="text" id="codename-input" placeholder="例如: 蜂鳥 (Hummingbird)..." value="蜂鳥">
-        
-        <div class="file-box">
-            <span class="danger">【核心任務簡報】</span><br>
-            時間是1962年10月，古巴導彈危機前夕。你是潛伏在哈瓦那KGB安全屋的雙面間諜。你的上司突然懷疑有內鬼，正準備對你進行嚴厲拷問。你必須以極高水平的歷史知識，應對橫跨二戰末期到古巴危機的 <span class="highlight">16道歷史審訊</span>，重新取得信任並完成最終任務！
-        </div>
-
-        <button onclick="goToBriefing()">解鎖人物檔案 & 啟動任務</button>
-    </div>
-
-    <div id="screen-briefing" class="screen">
-        <h2>📁 關鍵人物關係檔案</h2>
-        <p>在步入拷問室前，請熟記以下會出現在對話中的歷史關鍵人物：</p>
-        
-        <div class="profile-grid">
-            <div class="profile-card">
-                <span class="danger">伊萬諾夫將軍 (KGB)</span><br>
-                <small>你的直屬上司。鐵血冷酷，熟知二戰以來蘇聯的所有軍事部署，絕不容忍任何親西方的言論。</small>
-            </div>
-            <div class="profile-card">
-                <span class="highlight">赫魯曉夫 (蘇聯總理)</span><br>
-                <small>當前蘇聯最高領導人。雖然提倡與西方「和平共處」，但為求戰略平衡，秘密決定在古巴部署核導彈。</small>
-            </div>
-            <div class="profile-card">
-                <span class="highlight">甘迺迪 (美國總統)</span><br>
-                <small>美國年輕的總統。在豬灣事件中面子掃地，正動用U-2偵察機死死監控古巴的一舉一動。</small>
-            </div>
-            <div class="profile-card">
-                <span class="highlight">卡斯特羅 (古巴領袖)</span><br>
-                <small>古巴革命成功後建立共產政權。因面臨美國入侵威脅，決定全面倒向蘇聯尋求核保護。</small>
+    <header class="border-b border-emerald-950 bg-[#060c07] px-4 py-3 flex justify-between items-center z-10">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-user-secret text-2xl text-emerald-500 animate-pulse"></i>
+            <div>
+                <span class="text-[10px] text-emerald-600 block">Kowloon Tong School (Secondary Section) • F.3 History</span>
+                <span class="text-sm md:text-base font-bold tracking-widest text-emerald-400">冷戰風雲：古巴危機前夕的絕密電波</span>
             </div>
         </div>
         
-        <br>
-        <div class="file-box" style="text-align: center; border-color: #ff3b30;">
-            <span class="danger">⚠️ 警告</span><br>
-            將軍的盤問將會<span class="highlight">隨歷史時間線推進，且難度會逐漸提升</span>。前期的題目屬於基礎冷戰常識，後期將涉及地緣軍事深度博弈。答錯將扣減信任值！
+        <!-- 音量與靜音控制器 -->
+        <div class="flex items-center space-x-4">
+            <div id="ambient-indicator" class="hidden flex items-center space-x-2 text-xs text-red-500 bg-red-950/40 px-3 py-1 border border-red-900/50 rounded animate-pulse">
+                <span class="h-2 w-2 rounded-full bg-red-500"></span>
+                <span>情報室摩斯密碼監聽中</span>
+            </div>
+            <button id="btn-audio-toggle" onclick="toggleAudio()" class="px-3 py-1.5 rounded border border-emerald-800 hover:border-emerald-400 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-900/50 transition flex items-center space-x-2 text-xs">
+                <i id="audio-icon" class="fa-solid fa-volume-high"></i>
+                <span id="audio-status-text">開啟懸疑音效</span>
+            </button>
         </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4 z-10">
         
-        <button onclick="startInterrogation()">推門進入審訊室 (開始遊戲)</button>
-    </div>
+        <!-- ==================== 1. 輸入名字與登入畫面 ==================== -->
+        <section id="screen-login" class="w-full max-w-2xl bg-[#080e0a]/95 border-2 border-emerald-800 p-6 rounded-lg shadow-2xl relative">
+            <div class="absolute -top-3 left-6 bg-[#080d09] px-3 text-xs text-emerald-500 font-bold border border-emerald-800 uppercase tracking-widest">
+                CIA CLASSIFIED MISSION DOSSIER
+            </div>
 
-    <div id="screen-game" class="screen">
-        <div id="status-bar">
-            <span id="progress-bar">進度: 1 / 16</span>
-            <span>代號: <span id="player-name" class="highlight"></span></span>
-            <span>將軍信任度: <span id="trust-val">❤️❤️❤️❤️❤️</span></span>
-        </div>
+            <div class="text-center mb-6">
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-widest text-emerald-400 mb-2">古巴危機前夕：CIA 絕密電報</h1>
+                <p class="text-xs text-emerald-500 typewriter-text">九龍塘學校（中學部）中三級 史地科互動學習終端</p>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-emerald-500 to-transparent mx-auto mt-3"></div>
+            </div>
 
-        <div id="visual-cue" class="file-box" style="background: #0b0b0b; text-align: center; color: #888; font-style: italic; border: 1px solid #333;">
-            [視覺提示：昏暗的地下安全屋]
-        </div>
+            <div class="space-y-5">
+                <div class="bg-red-950/20 p-4 border border-red-900/50 rounded text-xs text-emerald-300 leading-relaxed">
+                    <p class="font-semibold text-red-400 mb-2 uppercase tracking-wider"><i class="fa-solid fa-circle-exclamation mr-2"></i>情境任務 (Mission Briefing)：</p>
+                    <p class="mb-2">
+                        現在是 <strong>1962 年 10 月</strong>，冷戰爆發至今已近 20 年。你是一名深植在莫斯科蘇軍總部的 **CIA 臥底特工**。
+                    </p>
+                    <p>
+                        然而，KGB 局長里科夫少將懷疑內部有盟軍間諜，將你扣留在隔音審訊室中。他將就 1945 年至 1962 年的冷戰歷史進行嚴酷審問！你必須小心應對以洗脫懷疑，並趁他不注意時敲擊椅下的微型發報機，傳送古巴導彈的秘密座標！
+                    </p>
+                </div>
 
-        <div id="story-text">將軍正在盯著你...</div>
+                <div>
+                    <label class="block text-xs font-bold text-emerald-400 mb-2 uppercase tracking-wider">
+                        請輸入你的 CIA 臥底代號（學生姓名）：
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-emerald-600">AGENT_</span>
+                        <input type="text" id="input-spy-name" value="藍鳥" class="w-full bg-[#040805] border border-emerald-800 rounded py-2 pl-20 pr-4 text-emerald-300 focus:outline-none focus:border-emerald-400 tracking-widest text-base" placeholder="請輸入名字...">
+                    </div>
+                </div>
 
-        <div id="options-container"></div>
-        <button id="next-btn" style="display: none;" onclick="nextStage()">進入下一輪盤問</button>
-        <button id="restart-btn" style="display: none;" onclick="startGame()">重新初始化任務</button>
-    </div>
-</div>
+                <div class="flex justify-end pt-2">
+                    <button onclick="proceedToBriefing()" class="w-full md:w-auto bg-emerald-800 hover:bg-emerald-700 text-black font-bold py-3 px-8 rounded tracking-widest transition shadow-lg shadow-emerald-900/20 uppercase flex items-center justify-center space-x-2 text-sm">
+                        <span>解鎖行動簡報</span>
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
 
-<script>
-    let currentStage = 0;
-    let trust = 5;
-    let codename = "蜂鳥";
-    
-    // Web Audio API 內置音效變數
-    let audioCtx = null;
-    let oscillator = null;
-    let gainNode = null;
-    let audioPlaying = false;
+        <!-- ==================== 2. 劇情簡報與角色介紹畫面 ==================== -->
+        <section id="screen-briefing" class="hidden w-full max-w-4xl bg-[#080e0a]/95 border-2 border-emerald-800 p-6 rounded-lg shadow-2xl relative">
+            <div class="absolute -top-3 left-6 bg-[#080d09] px-3 text-xs text-emerald-500 font-bold border border-emerald-800 uppercase">
+                COVERT INTELLIGENCE REPORT
+            </div>
 
-    // 用程式碼即時合成懸疑背景音樂 (Low Creepy Drone)
-    function initAudio() {
-        if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            
-            // 建立低頻振盪器
-            oscillator = audioCtx.createOscillator();
-            oscillator.type = 'triangle'; 
-            oscillator.frequency.setValueAtTime(58, audioCtx.currentTime); // 超低音 D 鍵，構建壓迫感
-            
-            // 建立低通濾波器令聲音更沉悶暗啞
-            let filter = audioCtx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(120, audioCtx.currentTime);
-            
-            // 音量控制
-            gainNode = audioCtx.createGain();
-            gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime); 
-            
-            oscillator.connect(filter);
-            filter.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            oscillator.start();
-        }
-    }
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 左側：任務與規則說明 -->
+                <div class="md:col-span-2 space-y-4">
+                    <h2 class="text-xl font-bold text-red-500 border-b border-emerald-900/60 pb-2 flex items-center">
+                        <i class="fa-solid fa-folder-open mr-2"></i> 行動指令：古巴導彈座標傳輸
+                    </h2>
+                    
+                    <div class="space-y-3 text-xs text-emerald-300 leading-relaxed typewriter-text">
+                        <p>
+                            <strong class="text-white">潛伏身份：</strong> 蘇聯總參謀部情報部（GRU） <span id="briefing-spy-name" class="text-emerald-400 font-bold"></span> 中校。
+                        </p>
+                        <p>
+                            <strong class="text-white">考核機制（審查規則）：</strong>
+                            <br>• <span class="text-red-400 font-bold">KGB 懷疑度 (Suspicion)</span>：初始為 40%。答錯任何歷史題或透露西方的政治立場，懷疑度會增加 15%。若累積至 <span class="text-red-500 font-bold">100%</span>，你將被當場逮捕槍決，任務失敗！
+                            <br>• <span class="text-cyan-400 font-bold">座標發報進度 (Transmission)</span>：初始為 0%。每答對一題，說明你應對得體，成功轉移里科夫注意力，藉機暗中發送座標代碼，數據進度將增加 5.5%。
+                        </p>
+                        <p class="text-yellow-500 bg-yellow-950/20 p-2 border border-yellow-900/40 rounded">
+                            <i class="fa-solid fa-circle-info mr-1"></i> <strong>特別提示：</strong> 題目考點全部源自冷戰兩大陣營對抗歷史。在經濟、軍事、地緣政治、人物漫畫特徵上的重大事件是你洗刷嫌疑的唯一武器！
+                        </p>
+                    </div>
+                </div>
 
-    function toggleAudio() {
-        try {
-            const btn = document.getElementById("audio-toggle");
-            if (!audioPlaying) {
-                initAudio();
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-                btn.innerText = "⏸️ 暫停地下室音效";
-                audioPlaying = true;
-            } else {
-                if (audioCtx && audioCtx.state === 'running') {
-                    audioCtx.suspend();
-                }
-                btn.innerText = "🔊 開啟地下室懸疑音效";
-                audioPlaying = false;
+                <!-- 右側：登場人物簡介 -->
+                <div class="space-y-4 border-l border-emerald-900/50 pl-0 md:pl-6">
+                    <h3 class="text-sm font-bold text-emerald-400 border-b border-emerald-900 pb-2">
+                        <i class="fa-solid fa-users mr-2"></i> 審訊室主要人物
+                    </h3>
+
+                    <!-- 人物 1: 里科夫少將 -->
+                    <div class="bg-black/40 p-3 rounded border border-emerald-900 transition">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-red-950 border border-red-500 flex items-center justify-center text-red-500 font-bold text-xs">
+                                Р
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-red-400">維克托·里科夫 少將</h4>
+                                <span class="text-[9px] text-gray-500">KGB 特別反間諜局局長</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-relaxed">
+                            生性多疑，深信盟軍間諜已滲透核心。他會用各種看似隨機的冷戰歷史問題，設下言論陷阱考驗你的社會主義忠誠。
+                        </p>
+                    </div>
+
+                    <!-- 人物 2: 謝苗諾夫中尉 -->
+                    <div class="bg-black/40 p-3 rounded border border-emerald-900 transition">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-emerald-950 border border-emerald-500 flex items-center justify-center text-emerald-500 font-bold text-xs">
+                                С
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-emerald-400">謝苗諾夫 中尉</h4>
+                                <span class="text-[9px] text-gray-500">測謊儀與無線電干擾操作手</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-relaxed">
+                            負責在側監控測謊波動。只要你的答案與官方紅軍立場不符，或是心率異常，他便會立刻加強信號屏障。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mt-6 pt-4 border-t border-emerald-900/50">
+                <button onclick="goBackToLogin()" class="text-xs text-emerald-600 hover:text-emerald-400 transition flex items-center space-x-1">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>返回修改代號</span>
+                </button>
+                <button onclick="startGame()" class="bg-red-800 hover:bg-red-700 text-white font-bold py-3 px-8 rounded tracking-widest transition shadow-lg shadow-red-950/50 flex items-center space-x-2 text-xs animate-bounce">
+                    <span>切斷退路 • 開始審訊</span>
+                    <i class="fa-solid fa-key"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 核心拷問/遊戲畫面 ==================== -->
+        <section id="screen-game" class="hidden w-full max-w-5xl bg-[#080e0a]/95 border-2 border-emerald-800 p-4 md:p-6 rounded-lg shadow-2xl relative">
+            <div class="absolute -top-3 left-6 bg-[#080d09] px-3 text-xs text-emerald-500 font-bold border border-emerald-800 uppercase tracking-widest flex items-center space-x-2">
+                <span class="h-2 w-2 rounded-full bg-red-500 animate-ping"></span>
+                <span>KGB INTERROGATION ROOM ACTIVE</span>
+            </div>
+
+            <!-- 頂部即時數值面板 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 bg-black/50 p-3 border border-emerald-900 rounded">
+                <!-- 特工名稱與進度 -->
+                <div class="flex flex-col justify-center">
+                    <span class="text-[10px] text-gray-500">正在受審 CIA 特工</span>
+                    <span id="game-spy-name" class="text-emerald-300 font-bold text-sm"></span>
+                    <span id="game-progress" class="text-xs text-emerald-600 mt-1">電報進度: 0 / 18 題</span>
+                </div>
+
+                <!-- 懷疑度儀表板 (Suspicion) -->
+                <div class="flex flex-col justify-center">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-red-400 font-bold"><i class="fa-solid fa-skull-crossbones mr-1"></i> KGB 對你的懷疑度</span>
+                        <span id="suspicion-text" class="text-red-400 font-bold">40%</span>
+                    </div>
+                    <div class="w-full bg-gray-900 rounded-full h-2.5 overflow-hidden border border-red-900/50">
+                        <div id="suspicion-bar" class="bg-red-600 h-full transition-all duration-500" style="width: 40%;"></div>
+                    </div>
+                </div>
+
+                <!-- 座標發射進度儀表板 (Transmission) -->
+                <div class="flex flex-col justify-center">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-cyan-400 font-bold"><i class="fa-solid fa-tower-broadcast mr-1"></i> 導彈座標傳輸進度</span>
+                        <span id="transmission-text" class="text-cyan-400 font-bold">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-900 rounded-full h-2.5 overflow-hidden border border-cyan-950">
+                        <div id="transmission-bar" class="bg-cyan-500 h-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主戰局：左側情境與插圖，右側問題 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- 左側：情境對白、插圖生成、與系統回饋 -->
+                <div class="lg:col-span-5 flex flex-col space-y-4">
+                    
+                    <!-- 插圖框 (已完美替換為指定歷史照片) -->
+                    <div class="relative w-full aspect-video md:aspect-[4/3] bg-black rounded border border-emerald-900 overflow-hidden flex flex-col items-center justify-center">
+                        <div id="illustration-container" class="absolute inset-0 w-full h-full flex items-center justify-center bg-[#050a06] transition-all duration-500">
+                            <!-- SVG 動態背景 -->
+                            <svg class="w-full h-full opacity-20 text-emerald-500" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="75" r="50" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2, 2"/>
+                                <circle cx="100" cy="75" r="30" fill="none" stroke="currentColor" stroke-width="1"/>
+                                <line x1="100" y1="15" x2="100" y2="135" stroke="currentColor" stroke-width="0.5"/>
+                                <line x1="40" y1="75" x2="160" y2="75" stroke="currentColor" stroke-width="0.5"/>
+                                <line x1="100" y1="75" x2="140" y2="40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="origin-[100px_75px] animate-[spin_6s_linear_infinite]"/>
+                            </svg>
+                        </div>
+                        
+                        <!-- 圖片載入狀態 -->
+                        <div id="img-loading-indicator" class="hidden absolute inset-0 bg-black/85 flex flex-col items-center justify-center text-center p-4">
+                            <i class="fa-solid fa-circle-notch animate-spin text-2xl text-emerald-400 mb-2"></i>
+                            <span class="text-xs tracking-wider text-emerald-500 font-bold">正解密歷史電報影像...</span>
+                            <span class="text-[9px] text-gray-500 mt-1">(RESOLVING IMAGE URL...)</span>
+                        </div>
+
+                        <!-- 懸浮事件年份標籤 -->
+                        <div class="absolute top-2 right-2 bg-red-950/80 border border-red-700 text-red-400 px-2 py-0.5 rounded text-xs font-bold tracking-widest" id="event-year-tag">
+                            1945
+                        </div>
+                    </div>
+
+                    <!-- 里科夫少將的拷問情境區 -->
+                    <div class="flex-grow bg-[#040805] p-4 border border-emerald-900 rounded flex flex-col justify-between min-h-[140px]">
+                        <div>
+                            <div class="flex items-center justify-between mb-2 pb-1 border-b border-emerald-950">
+                                <span class="text-xs text-red-500 font-bold uppercase tracking-widest"><i class="fa-solid fa-comment-slash mr-1"></i> 里科夫 少將</span>
+                                <span id="dialogue-state" class="text-[9px] text-gray-500">正在審視你的一舉一動</span>
+                            </div>
+                            <p id="interrogator-dialogue" class="text-xs md:text-sm text-emerald-300 leading-relaxed typewriter-text">
+                                「同志，你最好如實招來，不要試圖用謊言矇混過關。我們從二戰末期盟國的部署開始談起...」
+                            </p>
+                        </div>
+                        <div id="response-feedback" class="mt-3 text-xs text-yellow-500 italic hidden"></div>
+                    </div>
+
+                </div>
+
+                <!-- 右側：歷史問題與選項 -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+                    <div class="bg-[#080d09]/80 border border-emerald-900 rounded p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <!-- 題目等級標籤 -->
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs px-2 rounded bg-emerald-950 border border-emerald-800 text-emerald-400" id="question-difficulty">
+                                    初級審查 (1/18)
+                                </span>
+                                <span class="text-xs text-gray-500" id="question-historical-date">
+                                    歷史時期：二戰結束後
+                                </span>
+                            </div>
+
+                            <!-- 題幹 -->
+                            <h3 id="question-title" class="text-sm md:text-base font-bold text-white leading-relaxed mb-4">
+                                載入題目中...
+                            </h3>
+
+                            <!-- 選項列表 -->
+                            <div class="space-y-3.5" id="options-container"></div>
+                        </div>
+
+                        <!-- 下一步/確認按鈕 -->
+                        <div class="mt-6 flex justify-end">
+                            <button id="btn-next-question" disabled onclick="submitAndNext()" class="w-full md:w-auto bg-emerald-800 text-black disabled:bg-emerald-950 disabled:text-emerald-700 font-bold py-3 px-8 rounded tracking-widest transition cursor-pointer disabled:cursor-not-allowed flex items-center justify-center space-x-2 text-xs">
+                                <span>提交口供並暗中發報</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 4. 遊戲結束/結局畫面 ==================== -->
+        <section id="screen-ending" class="hidden w-full max-w-2xl bg-[#080e0a]/95 border-2 border-emerald-800 p-6 rounded-lg shadow-2xl relative">
+            <div class="absolute -top-3 left-6 bg-[#080d09] px-3 text-xs text-red-500 font-bold border border-emerald-800 uppercase tracking-widest">
+                CIA ACTION EVALUATION REPORT
+            </div>
+
+            <div class="text-center mb-6">
+                <div id="ending-icon" class="text-5xl text-red-600 mb-3 animate-bounce">
+                    <i class="fa-solid fa-gavel"></i>
+                </div>
+                <h2 id="ending-title" class="text-2xl font-bold tracking-wider text-red-500">審訊終結</h2>
+                <p id="ending-subtitle" class="text-xs text-gray-400 mt-1">冷戰特別行動檔案判定</p>
+            </div>
+
+            <div class="bg-black/40 p-4 border border-emerald-900 rounded mb-6 text-xs leading-relaxed space-y-4">
+                <div class="flex justify-around text-center border-b border-emerald-950 pb-3">
+                    <div>
+                        <span class="text-[10px] text-gray-500 block">KGB 最終懷疑度</span>
+                        <span id="end-suspicion" class="text-base font-bold text-red-500">--</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-gray-500 block">座標傳輸狀態</span>
+                        <span id="end-transmission" class="text-base font-bold text-cyan-400">--</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-gray-500 block">答對率</span>
+                        <span id="end-score" class="text-base font-bold text-emerald-400">0 / 18</span>
+                    </div>
+                </div>
+
+                <!-- 結局描述文本 -->
+                <p id="ending-description" class="typewriter-text text-emerald-300 leading-relaxed text-xs md:text-sm">
+                    載入判定結果中...
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="resetGame()" class="bg-emerald-800 hover:bg-emerald-700 text-black font-bold py-3 px-6 rounded tracking-widest transition flex items-center justify-center space-x-2 text-xs">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>重新執行滲透任務</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-emerald-900 bg-[#040805] px-4 py-3 text-center text-[10px] text-emerald-700 z-10 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span>九龍塘學校（中學部）中三級 史地科 專用導學研習終端</span>
+        <span class="flex items-center space-x-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            <span>歷史檔案圖片資料庫連接成功</span>
+        </span>
+    </footer>
+
+    <!-- ==================== WEB AUDIO 懸疑音樂與發報摩斯電碼合成器 ==================== -->
+    <script>
+        class SuspectAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.droneOsc1 = null;
+                this.droneOsc2 = null;
+                this.droneGain = null;
+                this.clockInterval = null;
+                this.isMuted = true;
+                this.tensionLevel = 0.4;
             }
-        } catch (e) {
-            console.log("Audio error: ", e);
+
+            init() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContextClass();
+                    
+                    // 1. 低頻環境背景噪聲 (Sub-ambient drone representing cellar interrogation)
+                    this.droneGain = this.ctx.createGain();
+                    this.droneGain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+
+                    const filter = this.ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(100, this.ctx.currentTime);
+
+                    this.droneOsc1 = this.ctx.createOscillator();
+                    this.droneOsc1.type = 'sawtooth';
+                    this.droneOsc1.frequency.setValueAtTime(40, this.ctx.currentTime); // C1
+
+                    this.droneOsc2 = this.ctx.createOscillator();
+                    this.droneOsc2.type = 'sine';
+                    this.droneOsc2.frequency.setValueAtTime(40.4, this.ctx.currentTime); // Beat frequency
+
+                    this.droneOsc1.connect(filter);
+                    this.droneOsc2.connect(filter);
+                    filter.connect(this.droneGain);
+                    this.droneGain.connect(this.ctx.destination);
+
+                    this.droneOsc1.start(0);
+                    this.droneOsc2.start(0);
+
+                    // 2. 定時滴答秒針 (Tension ticking)
+                    this.startClock();
+                    this.isMuted = false;
+                    
+                    document.getElementById('ambient-indicator').classList.remove('hidden');
+                } catch (e) {
+                    console.error("Web Audio API failed: ", e);
+                }
+            }
+
+            startClock() {
+                if (this.clockInterval) clearInterval(this.clockInterval);
+                this.clockInterval = setInterval(() => {
+                    if (this.isMuted || !this.ctx) return;
+                    this.playTick();
+                }, 1400);
+            }
+
+            playTick() {
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                const pitch = this.tensionLevel > 0.75 ? 900 : 600;
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(pitch, now);
+                
+                gain.gain.setValueAtTime(0.02, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.04);
+            }
+
+            setTension(factor) {
+                this.tensionLevel = factor; // 0.0 - 1.0
+                if (!this.ctx || this.isMuted) return;
+
+                const now = this.ctx.currentTime;
+                const freq = 40 + (factor * 15); 
+                this.droneOsc1.frequency.exponentialRampToValueAtTime(freq, now + 1.5);
+                this.droneOsc2.frequency.exponentialRampToValueAtTime(freq + 0.4, now + 1.5);
+                this.droneGain.gain.linearRampToValueAtTime(0.02 + (factor * 0.04), now + 1.5);
+            }
+
+            // 摩斯電碼發報聲 (Morse transmission click-beep)
+            playMorseTransmission() {
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+                
+                // 發出快速的一組滴答電碼聲 (Di-di-dah)
+                const playBeep = (delay, duration) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now + delay);
+                    gain.gain.setValueAtTime(0.06, now + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + delay);
+                    osc.stop(now + delay + duration + 0.01);
+                };
+
+                playBeep(0, 0.05);
+                playBeep(0.08, 0.05);
+                playBeep(0.16, 0.12);
+            }
+
+            // 答錯時不協和的低沉震盪警報
+            playShock() {
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+                
+                const freqs = [120, 172, 280]; 
+                freqs.forEach(f => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(f, now);
+                    
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+                    
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.9);
+                });
+            }
+
+            mute() {
+                if (this.droneGain) {
+                    this.droneGain.gain.setValueAtTime(0, this.ctx.currentTime);
+                }
+                this.isMuted = true;
+            }
+
+            unmute() {
+                if (this.droneGain) {
+                    this.droneGain.gain.setValueAtTime(0.05 + (this.tensionLevel * 0.03), this.ctx.currentTime);
+                }
+                this.isMuted = false;
+            }
         }
-    }
 
-    function goToBriefing() {
-        // 1. 先處理畫面切換，確保絕對不卡頓
-        const input = document.getElementById("codename-input").value.trim();
-        if(input !== "") codename = input;
-        
-        document.getElementById("screen-start").classList.remove("active");
-        document.getElementById("screen-briefing").classList.add("active");
-        
-        // 2. 嘗試啟動內置音樂
-        if(!audioPlaying) {
-            toggleAudio();
+        const audio = new SuspectAudioEngine();
+
+        function toggleAudio() {
+            const btn = document.getElementById('btn-audio-toggle');
+            const icon = document.getElementById('audio-icon');
+            const text = document.getElementById('audio-status-text');
+
+            if (!audio.ctx) {
+                audio.init();
+                icon.className = "fa-solid fa-volume-high text-emerald-400";
+                text.innerText = "靜音音效";
+                return;
+            }
+
+            if (audio.isMuted) {
+                audio.unmute();
+                icon.className = "fa-solid fa-volume-high text-emerald-400";
+                text.innerText = "靜音音效";
+            } else {
+                audio.mute();
+                icon.className = "fa-solid fa-volume-xmark text-red-500";
+                text.innerText = "開啟音效";
+            }
         }
-    }
+    </script>
 
-    function startInterrogation() {
-        document.getElementById("screen-briefing").classList.remove("active");
-        document.getElementById("screen-game").classList.add("active");
-        document.getElementById("player-name").innerText = codename;
-        
-        // 動態將名字塞入第一題
-        questions[0].narrative = `【第一關・序幕：將軍點燃雪茄，吐出一口濃煙】\n「安東諾夫，不，我應該叫你代號『${codename}』。我哋由1945年二戰末期開始算賬。當年2月，我哋偉大嘅史達林同志同美英首腦喺邊個會議劃分左歐洲勢力範圍？你作為情報官，呢個最基本的常識唔好同我記錯！」`;
-        
-        startGame();
-    }
+    <!-- ==================== 18 條 F.3 歷史審查精細題庫 (已注入自訂歷史照片 URL) ==================== -->
+    <script>
+        const QUESTIONS_DATABASE = [
+            {
+                year: "1945",
+                title: "二戰結束後，美蘇兩國在政治和經濟體制上存在根本分歧。以下哪項關於兩國意識形態的對比是正確的？",
+                options: [
+                    { text: "美國實行多黨民主，蘇聯實行一黨執政", isCorrect: true },
+                    { text: "美國實行公有制，蘇聯實行私有制", isCorrect: false },
+                    { text: "美國主張世界革命，蘇聯主張圍堵政策", isCorrect: false },
+                    { text: "美國重視集體主義，蘇聯重視個人自由", isCorrect: false }
+                ],
+                interrogatorQuote: "「戰後世界分裂成兩大陣營。同志，你說說我們偉大的社會主義政權和西方資本主義，在根本體制上有什麼不同？」",
+                imageUrl: "https://alphahistory.com/coldwar/wp-content/uploads/2018/04/coldwarperspectives-e1698657357920.png"
+            },
+            {
+                year: "1946",
+                title: "在冷戰時期的西方政治漫畫中，前英國首相邱吉爾常被描繪成擁有特定的個人特徵。以下哪一項是他在漫畫中的代表性標誌？",
+                options: [
+                    { text: "標誌性的雪茄與高禮帽", isCorrect: true },
+                    { text: "蘇聯軍服與軍事煙斗", isCorrect: false },
+                    { text: "圓形眼鏡與印有名字的牛仔帽", isCorrect: false },
+                    { text: "濃密的眉毛與滿胸的勛章", isCorrect: false }
+                ],
+                interrogatorQuote: "「邱吉爾發表了富爾頓演說。你知道我們蘇聯的漫畫家，通常會在這個老狐狸身上畫些什麼特徵來諷刺他嗎？」",
+                imageUrl: "https://m.media-amazon.com/images/M/MV5BNmJlNmU2MDItY2JhOS00MWUyLTg3YjMtNDYxZDUyNzUwYzVlXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg"
+            },
+            {
+                year: "1946",
+                title: "1946年邱吉爾發表「鐵幕演說」，其核心觀點是在譴責蘇聯的哪一項擴張與控制行為？",
+                options: [
+                    { text: "隔絕東歐與西歐並實施高壓控制", isCorrect: true },
+                    { text: "拒絕支持聯合國的建立與發展", isCorrect: false },
+                    { text: "獨佔馬歇爾計劃的所有重建資金", isCorrect: false },
+                    { text: "封鎖西柏林的所有聯外水陸交通", isCorrect: false }
+                ],
+                interrogatorQuote: "「那篇臭名昭著的演說，把我們在東歐合理的安全緩衝區抹黑為什麼？他話裡真實的意圖是什麼？」",
+                imageUrl: "https://res.cloudinary.com/bloomsbury-online-resources/image/upload/v1684128952/cafs/Images/GettyImages-151153271_1.jpg"
+            },
+            {
+                year: "1947",
+                title: "美國總統杜魯門在冷戰政治漫畫中非常容易辨認。根據歷史漫畫的描繪，他的外貌特徵是什麼？",
+                options: [
+                    { text: "圓形眼鏡", isCorrect: true },
+                    { text: "稀疏的頭髮", isCorrect: false },
+                    { text: "標誌性的牛仔裝束", isCorrect: false },
+                    { text: "頭部的地圖狀胎記", isCorrect: false }
+                ],
+                interrogatorQuote: "「杜魯門在1947年發表了針對希臘和土耳其的援助演說。在我們紅軍的宣傳畫裡，這個美帝頭子通常戴著什麼特徵？」",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGUzR3LzZ1QRlmsr7da1ZTRHqYpN2KjpRA91XntCPl-A&s=10"
+            },
+            {
+                year: "1947",
+                title: "1947年美國總統杜魯門宣布實施「杜魯門主義」，其最直接的政策目的是援助哪兩個國家以對抗共產勢力？",
+                options: [
+                    { text: "希臘與土耳其", isCorrect: true },
+                    { text: "英國與法國", isCorrect: false },
+                    { text: "西德與奧地利", isCorrect: false },
+                    { text: "韓國與南越", isCorrect: false }
+                ],
+                interrogatorQuote: "... 美帝企圖在巴爾幹半島周邊建立防禦帶。杜魯門主義宣布時，他指名道姓要援助哪兩個國家？",
+                imageUrl: "https://i.ebayimg.com/images/g/BKMAAOSwIgRkK12R/s-l400.jpg"
+            },
+            {
+                year: "1947",
+                title: "杜魯門主義的宣告，標誌著美國外交政策發生了何種根本性轉變？",
+                options: [
+                    { text: "放棄孤立主義，積極圍堵共產主義擴張", isCorrect: true },
+                    { text: "實行中立政策，全面撤出歐洲戰後事務", isCorrect: false },
+                    { text: "與蘇聯結成軍事同盟，共同瓜分戰敗國", isCorrect: false },
+                    { text: "停止對西歐各國的所有經濟重建援助", isCorrect: false }
+                ],
+                interrogatorQuote: "「這項主義宣示了美帝充當『世界警察』的野心。它代表美國的外交政策發生了什麼根本轉變？」",
+                imageUrl: "https://i.ebayimg.com/images/g/J2gAAOSwn2RitH~m/s-l400.jpg"
+            },
+            {
+                year: "1947",
+                title: "蘇聯領導人史太林在冷戰爆發初期的政治漫畫中極為常見。漫畫家通常會如何描繪他的特徵？",
+                options: [
+                    { text: "留著標誌性鬍子並叼著煙斗", isCorrect: true },
+                    { text: "戴著圓形眼鏡並手持打字機", isCorrect: false },
+                    { text: "頭髮稀疏並滿臉流著汗水", isCorrect: false },
+                    { text: "穿著牛仔服飾並佩戴警徽", isCorrect: false }
+                ],
+                interrogatorQuote: "「我們偉大的領袖史太林元帥！在西方那群卑鄙漫畫家的筆下，他們總是用哪兩個極具個人色彩的物件來畫元帥？」",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc47yyPI4Eza6tapa08JQGNYmAZ02nS2FcsxiVRY-Siw&s=10"
+            },
+            {
+                year: "1947",
+                title: "美國推行馬歇爾計劃（歐洲復興計劃）提供鉅額援助，其背後最核心的政治動機是什麼？",
+                options: [
+                    { text: "促進西歐經濟復甦以遏止共產主義擴張", isCorrect: true },
+                    { text: "賺取高額利息以拖垮英法兩國的財政", isCorrect: false },
+                    { text: "協助蘇聯全面吞併東歐及德國佔領區", isCorrect: false },
+                    { text: "推動西歐各國完全放棄資本主義體制", isCorrect: false }
+                ],
+                interrogatorQuote: "「美國人揮舞著金元，企圖用鉅額援助來收買人心。他們最核心的政治目的到底是什麼？」",
+                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Marshall_Plan_poster.JPG/330px-Marshall_Plan_poster.JPG"
+            },
+            {
+                year: "1947",
+                title: "蘇聯視馬歇爾計劃為美國滲透東歐的陰謀。為了進行抗衡，蘇聯隨後推出了什麼計劃？",
+                options: [
+                    { text: "莫洛托夫計劃", isCorrect: true },
+                    { text: "華沙公約計劃", isCorrect: false },
+                    { text: "星球大戰計劃", isCorrect: false },
+                    { text: "杜魯門計劃", isCorrect: false }
+                ],
+                interrogatorQuote: "「美國有馬歇爾，我們有莫洛托夫同志！我們為東歐兄弟國家制定了什麼相應抗衡的經濟互助計劃？」",
+                imageUrl: "https://www.loc.gov/exhibits/marshall/images/stalinbb.jpg"
+            },
+            {
+                year: "1948",
+                title: "1948年6月，蘇聯對柏林實行全面封鎖。這場封鎖的直接導火線是什麼？",
+                options: [
+                    { text: "西方國家宣布在西佔區發行新貨幣", isCorrect: true },
+                    { text: "美國宣布向西柏林空投核子武器", isCorrect: false },
+                    { text: "北大西洋公約組織正式宣告成立", isCorrect: false },
+                    { text: "東德政府開始秘密興建柏林圍牆", isCorrect: false }
+                ],
+                interrogatorQuote: "「1948年我方對柏林採取果斷封鎖行動。你身為參謀部軍官，應該知道當時西方盟軍做了什麼挑釁舉動，才激怒我方進行封鎖？」",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHZGfXvd7c5IbLEZ_7bi2U352B3CziV_fupPwDnTcSYkAkFhsk2SptjtuX&s=10"
+            },
+            {
+                year: "1948",
+                title: "面對蘇聯封鎖，英美等盟國如何打破僵局，維持西柏林人民的物資供應？",
+                options: [
+                    { text: "實施大規模空中物資運送", isCorrect: true },
+                    { text: "派遣坦克部隊發動地面進攻", isCorrect: false },
+                    { text: "妥協並將西柏林交給蘇聯管理", isCorrect: false },
+                    { text: "開闢地下通道運送食物與燃料", isCorrect: false }
+                ],
+                interrogatorQuote: "「當我們切斷了西柏林所有的陸路和水路交通，那群西方人是用什麼無恥的手段把補給送進去的？」",
+                imageUrl: "https://cdn.britannica.com/51/180251-138-C68F796D/Overview-airlift-fuel-food-supplies-British-West.jpg?w=400&h=225&c=crop"
+            },
+            {
+                year: "1949",
+                title: "柏林封鎖危機解除後，德國正式分裂。蘇聯佔領區在1949年10月成立了什麼國家？",
+                options: [
+                    { text: "德意志民主共和國（東德）", isCorrect: true },
+                    { text: "德意志聯邦共和國（西德）", isCorrect: false },
+                    { text: "德意志社會主義聯盟", isCorrect: false },
+                    { text: "柏林自由市", isCorrect: false }
+                ],
+                interrogatorQuote: "「德國的分裂已成定局。在1949年10月，我們在東部佔領區扶植建立的社會主義新國家全稱是什麼？」",
+                imageUrl: "https://cdn.britannica.com/48/64948-050-5DE84F9C/Map-Cold-War-Berlin.jpg"
+            },
+            {
+                year: "1949",
+                title: "1949年，美英法等十二國成立了北大西洋公約組織（北約）。這項同盟的核心軍事原則是什麼？",
+                options: [
+                    { text: "成員國若受攻擊，其他成員國須給予支援", isCorrect: true },
+                    { text: "共同向蘇聯發動預防性的常規軍事進攻", isCorrect: false },
+                    { text: "完全禁止各成員國研發和部署核子武器", isCorrect: false },
+                    { text: "成員國必須向西德提供無償的重建貸款", isCorrect: false }
+                ],
+                interrogatorQuote: "「帝國主義糾集了十二個國家建立軍事同盟。北約內部的防禦條約，核心軍事原則是什麼？」",
+                imageUrl: "https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/new-crop-nato-GettyImages-3295254-2?_a=BAVMn6DY0"
+            },
+            {
+                year: "1950",
+                title: "根據美蘇兩大對立陣營的地理分佈，以下哪一個社會主義國家「不受蘇聯控制」，在當時的政局中顯得十分獨特？",
+                options: [
+                    { text: "南斯拉夫", isCorrect: true },
+                    { text: "波蘭", isCorrect: false },
+                    { text: "東德", isCorrect: false },
+                    { text: "捷克斯洛伐克", isCorrect: false }
+                ],
+                interrogatorQuote: "「有些叛徒雖然走社會主義道路，卻不聽從莫斯科的指揮。地圖上哪一個不受我們控制的巴爾幹社會主義國家是個異數？」",
+                imageUrl: "https://i0.wp.com/iimun.in/blog/wp-content/uploads/2021/03/market-socialism-1820x1024-1.jpg?fit=1200%2C675&ssl=1"
+            },
+            {
+                year: "1955",
+                title: "1955年蘇聯聯同七個東歐國家組成「華沙公約組織」（華約）。蘇聯當時之所以採取此項行動，最直接的原因是什麼？",
+                options: [
+                    { text: "西德重新武裝並正式加入北約", isCorrect: true },
+                    { text: "美國開始介入並發動朝鮮戰爭", isCorrect: false },
+                    { text: "東德與西德宣布正式合併", isCorrect: false },
+                    { text: "美國秘密派遣U-2偵察機入侵蘇聯", isCorrect: false }
+                ],
+                interrogatorQuote: "「北約成立了六年我們都沒有激烈反應。直到1955年發生了什麼極具威脅性的挑釁事件，才逼得我們簽署華沙公約？」",
+                imageUrl: "https://cdn.thecollector.com/wp-content/uploads/2024/10/what-was-warsaw-pact.jpg"
+            },
+            {
+                year: "1960",
+                title: "在1960年代的政治漫畫中，蘇聯領導人赫魯曉夫因U-2戰機事件與古巴危機成為焦點。漫畫中他通常具有哪些外貌特徵？",
+                options: [
+                    { text: "禿頭、大鼻子與臉頰上的痣", isCorrect: true },
+                    { text: "留著大鬍子並叼著煙斗", isCorrect: false },
+                    { text: "穿著經典的美國西部牛仔裝束", isCorrect: false },
+                    { text: "濃密的眉毛與胸前掛滿的勛章", isCorrect: false }
+                ],
+                interrogatorQuote: "「赫魯曉夫同志在巴黎峰會上痛斥美帝！你說說西方報刊漫畫是怎麼畫赫魯曉夫同志的外貌特徵來惡意醜化他的？」",
+                imageUrl: "https://i.namu.wiki/i/LdsCw4QSxOfBY1oGaII52ywz5yIoIjGZlPCBMo5xI46bxyYg3qVHMsPJJ2kfTjJUrd6Qq2WF9vSYMT-Dw-_idQ.webp"
+            },
+            {
+                year: "1961",
+                title: "1961年8月，東德政府開始圍繞西柏林興建柏林圍牆。其最直接的目的是什麼？",
+                options: [
+                    { text: "防止東德人民逃往西方", isCorrect: true },
+                    { text: "阻擋北約地面部隊的進攻", isCorrect: false },
+                    { text: "用作常規防空掩體與防線", isCorrect: false },
+                    { text: "限制西方盟國對東德的貿易", isCorrect: false }
+                ],
+                interrogatorQuote: "「柏林圍牆拔地而起。謝苗諾夫中尉，你來告訴這個特工，我們協助德意志民主共和國建牆的最核心邊防任務是什麼？」",
+                imageUrl: "https://ichef.bbci.co.uk/images/ic/1200xn/p01g6fnp.jpg"
+            },
+            {
+                year: "1962",
+                title: "1962年10月古巴導彈危機把世界推向核戰邊緣。兩國領導人最終達成了何種妥協以解決危機？",
+                options: [
+                    { text: "蘇聯撤走導彈，美國結束封鎖並保證不入侵古巴", isCorrect: true },
+                    { text: "美國向古巴妥協，並將西柏林移交予蘇聯", isCorrect: false },
+                    { text: "蘇聯將古巴割讓予美國，美國拆除在西德的基地", isCorrect: false },
+                    { text: "兩國共同宣布在古巴建立聯合國軍事管轄區", isCorrect: false }
+                ],
+                interrogatorQuote: "「就在此時此刻，1962年10月！我們在古巴部署了中程彈道導彈。如果甘迺迪退讓，我們和白宮最終會達成什麼和平秘密協定？」",
+                imageUrl: "https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer/Cuban-Missile-Crisis-631.jpg"
+            }
+        ];
+    </script>
 
-    // 16道MC題：由淺入深，嚴格按時間線與難度排序
-    const questions = [
-        {
-            narrative: "", // 動態生成
-            options: { A: "A. 巴黎和會", B: "B. 雅爾達會議 (Yalta)", C: "C. 開羅會議", D: "D. 凡爾賽會議" },
-            correct: "B",
-            explain: "正確答案是 B。1945年2月的雅爾達會議奠定了東西方陣營割據歐洲的冷戰基本盤。"
-        },
-        {
-            narrative: "「二戰結束後德國戰敗，按照約定，我哋蘇聯同美、英、法四國，對德國同埋首都柏林實施左點樣嘅統治架構？！」",
-            options: { A: "A. 分成南北兩半獨立治理", B: "B. 共同實施分區佔領", C: "C. 由聯合國直接全面託管", D: "D. 全數割讓給波蘭" },
-            correct: "B",
-            explain: "正確答案是 B。四國分區佔領德國和柏林，這也為後來的西德與東德分裂埋下伏線。"
-        },
-        {
-            narrative: "「1946年，英國前首相邱吉爾發表左個震驚世界嘅演講，佢形容有一幅橫貫歐洲大陸嘅咩嘢已經降下，將歐洲分開左？！」",
-            options: { A: "A. 鐵幕 (Iron Curtain)", B: "B. 竹幕 (Bamboo Curtain)", C: "C. 核陰霾", D: "D. 自由之牆" },
-            correct: "A",
-            explain: "正確答案是 A。邱吉爾的「鐵幕演講」正式拉開了冷戰兩大陣營意識形態對立的序幕。"
-        },
-        {
-            narrative: "「1947年，美國總統杜魯門發表宣言，聲稱要全力『遏制』共產主義擴張。呢個開啟冷戰外交方針嘅綱領叫咩名？！」",
-            options: { A: "A. 馬歇爾計劃", B: "B. 門羅主義", C: "C. 杜魯門主義 (Truman Doctrine)", D: "D. 睦鄰政策" },
-            correct: "C",
-            explain: "正確答案是 C。杜魯門主義確立了美國在冷戰中的「遏制政策（Containment）」。"
-        },
-        {
-            narrative: "【第二關・對立加劇：將軍翻開你的履歷檔案】\n「1947年，美國為左復興西歐經濟，防止貧困引發共產革命，推行左一個高達百億美元嘅經濟援助計劃。呢個叫咩名？！」",
-            options: { A: "A. 羅斯福新政", B: "B. 馬歇爾計劃 (Marshall Plan)", C: "C. 莫洛托夫計劃", D: "D. 開放門戶政策" },
-            correct: "B",
-            explain: "正確答案是 B。馬歇爾計劃穩定了西歐資本主義陣營，同時在經濟上切斷了東西歐的聯繫。"
-        },
-        {
-            narrative: "「1948年，我哋蘇聯封鎖左
+    <!-- ==================== 核心遊戲與劇情控制邏輯 ==================== -->
+    <script>
+        let spyName = "藍鳥";
+        let currentQuestionIndex = 0;
+        let suspicion = 40; // 初始 Kgb 懷疑度
+        let transmission = 0; // 初始 CIA 數據發報進度
+        let score = 0; // 答對題數
+        let selectedOptionIndex = null;
+        let currentShuffledOptions = []; // 當前被打亂的選項存放區
+
+        window.onload = function() {
+            document.getElementById('input-spy-name').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') proceedToBriefing();
+            });
+        };
+
+        function proceedToBriefing() {
+            const inputVal = document.getElementById('input-spy-name').value.trim();
+            if (inputVal) {
+                spyName = inputVal;
+            }
+            document.getElementById('briefing-spy-name').innerText = spyName;
+            
+            // 切換畫面
+            document.getElementById('screen-login').classList.add('hidden');
+            document.getElementById('screen-briefing').classList.remove('hidden');
+        }
+
+        function goBackToLogin() {
+            document.getElementById('screen-briefing').classList.add('hidden');
+            document.getElementById('screen-login').classList.remove('hidden');
+        }
+
+        function startGame() {
+            // 初始化懸疑音效引擎
+            if (!audio.ctx) {
+                audio.init();
+            }
+            audio.setTension(0.40); // 初始張力
+
+            // 切換畫面
+            document.getElementById('screen-briefing').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+
+            document.getElementById('game-spy-name').innerText = spyName;
+
+            // 初始化各項數據
+            currentQuestionIndex = 0;
+            suspicion = 40;
+            transmission = 0;
+            score = 0;
+            
+            updateStatsUI();
+            loadQuestion(currentQuestionIndex);
+        }
+
+        async function loadQuestion(index) {
+            if (index >= QUESTIONS_DATABASE.length) {
+                triggerEnding();
+                return;
+            }
+
+            const q = QUESTIONS_DATABASE[index];
+            selectedOptionIndex = null;
+            document.getElementById('btn-next-question').disabled = true;
+
+            // 更新 UI 進度
+            document.getElementById('game-progress').innerText = `傳輸進度: ${index + 1} / ${QUESTIONS_DATABASE.length} 題`;
+            document.getElementById('event-year-tag').innerText = q.year;
+            document.getElementById('question-historical-date').innerText = `歷史年份：${q.year}`;
+            
+            // 隨時間線推展顯示不同難度/重要度
+            let diffText = "初級盤問";
+            if (index >= 6) diffText = "中級攻防";
+            if (index >= 12) diffText = "致命心理戰";
+            document.getElementById('question-difficulty').innerText = `${diffText} (${index + 1}/${QUESTIONS_DATABASE.length})`;
+
+            document.getElementById('question-title').innerText = q.title;
+            document.getElementById('interrogator-dialogue').innerText = q.interrogatorQuote;
+
+            // 清空上一題回饋
+            const fb = document.getElementById('response-feedback');
+            fb.classList.add('hidden');
+
+            // 隨機重組打亂選項，打破「永遠選第一個（A）」的漏洞！
+            currentShuffledOptions = [...q.options];
+            for (let i = currentShuffledOptions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentShuffledOptions[i], currentShuffledOptions[j]] = [currentShuffledOptions[j], currentShuffledOptions[i]];
+            }
+
+            // 渲染打亂後的 MC 選項
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            currentShuffledOptions.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-emerald-950/20 border border-emerald-900/60 hover:bg-emerald-900/40 hover:border-emerald-400 p-3 rounded transition flex items-center space-x-3 text-xs md:text-sm text-emerald-300";
+                btn.onclick = () => selectOption(idx);
+                btn.id = `opt-btn-${idx}`;
+                btn.innerHTML = `
+                    <span class="h-5 w-5 rounded-full border border-emerald-800 flex items-center justify-center font-bold text-[10px] shrink-0 select-indicator">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span class="opt-text">${opt.text}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // 直接讀取歷史相片 URL，無需 AI 重新生成
+            displaySceneIllustration(q.imageUrl, q.year);
+        }
+
+        // 用於將指定網址插圖直接渲染到屏幕
+        function displaySceneIllustration(imageUrl, year) {
+            const container = document.getElementById('illustration-container');
+            const loader = document.getElementById('img-loading-indicator');
+            
+            loader.classList.remove('hidden');
+
+            if (imageUrl) {
+                // 預加載圖片檢測可用性
+                const tempImg = new Image();
+                tempImg.src = imageUrl;
+                
+                tempImg.onload = function() {
+                    // 使用 object-contain 保證完整歷史資料或政治漫畫不被裁切、完美展示
+                    container.innerHTML = `<img src="${imageUrl}" class="w-full h-full object-contain bg-[#030603] transition-opacity duration-500 opacity-0" onload="this.classList.remove('opacity-0')" alt="Cold War Historical Archive">`;
+                    loader.classList.add('hidden');
+                };
+
+                tempImg.onerror = function() {
+                    // 當特定站點因跨域或斷網失效時，提供備份雷達畫面以保障課堂正常執行
+                    useFallbackIllustration(year);
+                    loader.classList.add('hidden');
+                };
+            } else {
+                useFallbackIllustration(year);
+                loader.classList.add('hidden');
+            }
+        }
+
+        function useFallbackIllustration(year) {
+            const container = document.getElementById('illustration-container');
+            const isCrisis = year === "1962";
+
+            container.innerHTML = `
+                <div class="w-full h-full bg-[#040905] p-4 flex flex-col justify-between relative border border-emerald-950">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10">
+                        <i class="fa-solid fa-radar text-9xl ${isCrisis ? 'text-red-500' : 'text-emerald-500'} animate-spin" style="animation-duration: 35s"></i>
+                    </div>
+                    <div class="flex justify-between items-start text-[9px] text-emerald-700">
+                        <span>CIA CLASSIFIED • LEVEL 3</span>
+                        <span>YEAR: ${year}</span>
+                    </div>
+                    <div class="text-center my-auto">
+                        <div class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">DECRYPTED SCENE RECORD</div>
+                        <div class="text-xl font-bold tracking-widest ${isCrisis ? 'text-red-600' : 'text-emerald-500'}">
+                            <i class="fa-solid fa-tower-broadcast mr-1"></i> COVERT ADVERSARY ${year}
+                        </div>
+                        <div class="text-[9px] text-emerald-600/70 mt-1">網絡影像斷開 • 啟用備份矢量圖</div>
+                    </div>
+                    <div class="flex justify-between items-end text-[9px] text-emerald-800">
+                        <span>DATA_TRANSMISSION: ONLINE</span>
+                        <span>F.3 HISTORY COLDWAR</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectOption(index) {
+            selectedOptionIndex = index;
+            document.getElementById('btn-next-question').disabled = false;
+
+            currentShuffledOptions.forEach((opt, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                const indicator = btn.querySelector('.select-indicator');
+                if (idx === index) {
+                    btn.className = "w-full text-left bg-emerald-500/25 border-2 border-emerald-400 p-3 rounded transition flex items-center space-x-3 text-xs md:text-sm text-emerald-100 font-bold shadow-md shadow-emerald-950";
+                    indicator.className = "h-5 w-5 rounded-full bg-emerald-400 text-black flex items-center justify-center font-bold text-[10px] shrink-0 select-indicator";
+                } else {
+                    btn.className = "w-full text-left bg-emerald-950/20 border border-emerald-900/60 hover:bg-emerald-900/40 hover:border-emerald-400 p-3 rounded transition flex items-center space-x-3 text-xs md:text-sm text-emerald-300";
+                    indicator.className = "h-5 w-5 rounded-full border border-emerald-800 flex items-center justify-center font-bold text-[10px] shrink-0 select-indicator";
+                }
+            });
+        }
+
+        function submitAndNext() {
+            if (selectedOptionIndex === null) return;
+
+            const chosen = currentShuffledOptions[selectedOptionIndex];
+            const fb = document.getElementById('response-feedback');
+            
+            fb.classList.remove('hidden');
+
+            if (chosen.isCorrect) {
+                score++;
+                // 成功回答：暗中敲擊發報機傳輸數據進度 (每對一題增加 5.5%，完結為100%)
+                transmission = Math.min(100, Math.round(transmission + 5.55));
+                suspicion = Math.max(0, suspicion - 5);
+                
+                fb.innerHTML = `
+                    <span class="text-emerald-400">
+                        <i class="fa-solid fa-circle-check mr-1"></i>
+                        <strong>回答正確！</strong> 里科夫少將點頭默許。你趁他記錄筆記時，暗中在椅底下按下了發報機按鈕，[DI-DI-DAH] 座標數據進一步傳回白宮！
+                    </span>`;
+                audio.playMorseTransmission();
+            } else {
+                suspicion = Math.min(100, suspicion + 15);
+                
+                fb.innerHTML = `
+                    <span class="text-red-400">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                        <strong>回答錯誤！</strong> 里科夫一巴掌拍在鐵桌上：「派駐情報中校居然忘記歷史常規？！你的供詞前後矛盾，思想十分可疑！」
+                    </span>`;
+                audio.playShock();
+            }
+
+            updateStatsUI();
+
+            // 檢查是否提前身份暴露被捕
+            if (suspicion >= 100) {
+                setTimeout(() => {
+                    triggerEnding(true); 
+                }, 1800);
+                return;
+            }
+
+            currentQuestionIndex++;
+            document.getElementById('btn-next-question').disabled = true;
+
+            setTimeout(() => {
+                loadQuestion(currentQuestionIndex);
+            }, 2000);
+        }
+
+        function updateStatsUI() {
+            document.getElementById('suspicion-text').innerText = `${suspicion}%`;
+            const suspicionBar = document.getElementById('suspicion-bar');
+            suspicionBar.style.width = `${suspicion}%`;
+            
+            if (suspicion >= 80) {
+                suspicionBar.className = "bg-red-600 h-full transition-all duration-500 animate-pulse";
+                document.getElementById('dialogue-state').innerText = "致命危險！里科夫右手已摸向腰間的馬卡洛夫手槍！";
+                document.getElementById('dialogue-state').className = "text-[9px] text-red-500 font-bold animate-pulse";
+            } else if (suspicion >= 60) {
+                suspicionBar.className = "bg-orange-500 h-full transition-all duration-500";
+                document.getElementById('dialogue-state').innerText = "測謊儀指針劇烈震盪，謝苗諾夫中尉盯上了你！";
+                document.getElementById('dialogue-state').className = "text-[9px] text-orange-400";
+            } else {
+                suspicionBar.className = "bg-emerald-600 h-full transition-all duration-500";
+                document.getElementById('dialogue-state').innerText = "里科夫正認真分析你的歷史證言...";
+                document.getElementById('dialogue-state').className = "text-[9px] text-gray-500";
+            }
+
+            document.getElementById('transmission-text').innerText = `${transmission}%`;
+            document.getElementById('transmission-bar').style.width = `${transmission}%`;
+
+            audio.setTension(suspicion / 100);
+        }
+
+        function triggerEnding(isExecutedEarly = false) {
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-ending').classList.remove('hidden');
+
+            const endSuspicion = document.getElementById('end-suspicion');
+            const endTransmission = document.getElementById('end-transmission');
+            const endScore = document.getElementById('end-score');
+            const endingIcon = document.getElementById('ending-icon');
+            const endingTitle = document.getElementById('ending-title');
+            const endingSubtitle = document.getElementById('ending-subtitle');
+            const endingDesc = document.getElementById('ending-description');
+
+            endSuspicion.innerText = `${suspicion}%`;
+            endTransmission.innerText = `${transmission}%`;
+            endScore.innerText = `${score} / ${QUESTIONS_DATABASE.length}`;
+
+            // 根據答對率、傳輸進度及懷疑度進行多分支教學結局判定
+            if (isExecutedEarly || suspicion >= 100) {
+                // 結局 1：當場暴露並被槍殺
+                endingIcon.className = "text-5xl text-red-600 mb-3";
+                endingIcon.innerHTML = `<i class="fa-solid fa-gun"></i>`;
+                endingTitle.innerText = "身份暴露：盧比揚卡地下室槍決";
+                endingTitle.className = "text-2xl font-bold tracking-wider text-red-600";
+                endingSubtitle.innerText = "KGB 特別軍事法庭判定判決";
+                endingDesc.innerHTML = `
+                    特工 ${spyName}，由於你對冷戰的關鍵歷史（如杜魯門主義、馬歇爾計劃、柏林危機等）回答錯漏百出，KGB 對你的懷疑度達到 100%。
+                    <br><br>
+                    謝苗諾夫中尉在你發呆時，猛然在你座位底搜出了 CIA 隱藏的微型摩斯發報機。里科夫少將面容冷峻：「藍鳥，原來你就是那隻美帝的蟲子。」
+                    你沒有機會送出古巴導彈的發射座標，當晚你在莫斯科盧比揚卡地下室被<strong>秘密執行槍決</strong>。古巴危機隨後爆發，世界在迷霧中走向了核戰毀滅...
+                    <br><br>
+                    <span class="text-yellow-500 font-bold">【學習建議】</span> 你的冷戰研習嚴重不足！請重新精讀課本中關於馬歇爾計劃、柏林封鎖以及兩大陣營的軍事對抗事件，再回歸拯救世界！
+                `;
+                audio.setTension(1.0);
+            } else if (score >= 16 && suspicion <= 20) {
+                // 結局 2：完美通關 —— 美蘇和平英雄
+                endingIcon.className = "text-5xl text-yellow-500 mb-3";
+                endingIcon.innerHTML = `<i class="fa-solid fa-dove"></i>`;
+                endingTitle.innerText = "締造和平：世界史詩英雄";
+                endingTitle.className = "text-2xl font-bold tracking-wider text-yellow-400";
+                endingSubtitle.innerText = "白宮特別授予：總統自由勳章";
+                endingDesc.innerHTML = `
+                    奇蹟般的表現，特工 ${spyName}！你展示出了無比精確的冷戰歷史與各國領導人外貌特徵知識。面對里科夫的所有圈套問題，你全部用最流暢的紅軍官方論調對答如流！
+                    <br><br>
+                    你神不知鬼不覺地利用摩斯密碼，將 **100% 完整古巴核導彈基地發射座標** 順利傳輸回華盛頓。里科夫少將甚至還微笑地為你開門：「你是我見過對蘇維埃歷史最忠誠的情報官！」
+                    靠著你送回的座標，甘迺迪總統果斷展開海上封鎖，美蘇達成了互撤導彈的和解。你在戰雲落幕後，安全越境逃往西柏林。
+                    <br><br>
+                    <span class="text-emerald-400 font-bold">【老師評核】</span> 你的表現令人讚嘆！這份冷戰歷史教材你掌握得極致完美。你成功以高智商與完美的歷史定位能力洗清嫌疑，並親手拯救了整個人類免受核浩劫！
+                `;
+                audio.setTension(0.0);
+            } else if (score >= 11 && suspicion < 60) {
+                // 結局 3：普通通關 —— 狼狽逃亡
+                endingIcon.className = "text-5xl text-blue-400 mb-3";
+                endingIcon.innerHTML = `<i class="fa-solid fa-person-running"></i>`;
+                endingTitle.innerText = "座標傳達：越境狼狽逃亡";
+                endingTitle.className = "text-2xl font-bold tracking-wider text-blue-400";
+                endingSubtitle.innerText = "CIA 撤離應急方案啟用";
+                endingDesc.innerHTML = `
+                    特工 ${spyName}，你答對了大部分關於北約、華約、柏林危機以及美蘇領袖特徵的歷史，但也有幾題失手，這引起了謝苗諾夫中尉的注意。
+                    幸運的是，在審訊結束前，你成功將大部分導彈座標電碼傳出（傳輸度達 ${transmission}%）。
+                    <br><br>
+                    意識到氣氛不對的你，趁里科夫中途起身的 2 分鐘空檔，強行打暈了謝苗諾夫，在莫斯科深夜縱身跳出二樓窗戶，在 CIA 的暗中接應下跨過芬蘭邊境越野逃亡，雖然受了輕傷，但最終存活並交出大半數據。
+                    <br><br>
+                    <span class="text-yellow-400 font-bold">【學習建議】</span> 你的表現合格！課本中的核心考點（例如馬歇爾與莫洛托夫計劃的本質、南斯拉夫的特殊性、列強的漫畫化特色）仍有少許混淆，建議針對做錯的考題重新研讀，爭取下一次無傷完美撤離！
+                `;
+                audio.setTension(0.3);
+            } else {
+                // 結局 4：傳輸失敗，流放西伯利亞
+                endingIcon.className = "text-5xl text-orange-600 mb-3";
+                endingIcon.innerHTML = `<i class="fa-solid fa-snowflake"></i>`;
+                endingTitle.innerText = "流放西伯利亞極北雷達站";
+                endingTitle.className = "text-2xl font-bold tracking-wider text-orange-500";
+                endingSubtitle.innerText = "KGB 安全特別判定";
+                endingDesc.innerHTML = `
+                    特工 ${spyName}，你在這場審訊中答錯了將近一半的冷戰考題。你連「杜魯門主義」和「柏林封鎖導火線」等基本脈絡都回答模糊，甚至無法辨認史太林與赫魯曉夫的漫畫特徵，這在里科夫面前破綻百出。
+                    <br><br>
+                    雖然他們沒有在現場抓到你敲打摩斯密碼的直接證據，但里科夫少將判定你「完全不具備情報官應有的歷史學識與觀察能力」。
+                    你被**當場解除一切莫斯科核心職權，下放到最荒蕪的西伯利亞極北雷達監聽站**度過餘生，完全被孤立。
+                    <br><br>
+                    <span class="text-orange-400 font-bold">【學習建議】</span> 你的歷史與識圖基礎不夠扎實。請一定要好好研讀課件中關於美蘇兩大陣營分裂的脈絡、地圖分佈和領袖畫像特徵，然後重新接受這場拷問！
+                `;
+                audio.setTension(0.7);
+            }
+        }
+
+        function resetGame() {
+            document.getElementById('screen-ending').classList.add('hidden');
+            document.getElementById('input-spy-name').value = "藍鳥";
+            document.getElementById('screen-login').classList.remove('hidden');
+            // 重置數據
+            currentQuestionIndex = 0;
+            suspicion = 40;
+            transmission = 0;
+            score = 0;
+            selectedOptionIndex = null;
+        }
+    </script>
+</body>
+</html>
